@@ -1,0 +1,27 @@
+# Environment files
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Next.js build
+frontend/.next/
+frontend/out/
+
+# Uploads
+backend/uploads/snapshots/*
+!backend/uploads/snapshots/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Debug logs
+npm-debug.log*
