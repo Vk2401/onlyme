@@ -1,0 +1,20 @@
+RewriteEngine On
+RewriteBase /
+
+# If the request is for an existing file or directory, serve it
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SPA fallback for dynamic routes
+# Events detail pages
+RewriteRule ^events/[^/]+/?$ /events/_/index.html [L]
+
+# Gym plan detail pages
+RewriteRule ^gym/[^/]+/?$ /gym/_/index.html [L]
+
+# Notes detail pages
+RewriteRule ^notes/[^/]+/?$ /notes/_/index.html [L]
+
+# General SPA fallback - serve 404.html for any other unmatched routes
+RewriteRule ^ /404.html [L]

@@ -17,7 +17,7 @@ $password = $body['password'];
 
 $db = Database::getInstance()->getConnection();
 
-$stmt = $db->prepare('SELECT id, name, email, password, language FROM users WHERE email = ?');
+$stmt = $db->prepare('SELECT id, name, email, password, language, currency FROM users WHERE email = ?');
 $stmt->execute([$email]);
 $user = $stmt->fetch();
 
@@ -35,5 +35,6 @@ json_response([
         'name' => $user['name'],
         'email' => $user['email'],
         'language' => $user['language'] ?? 'en',
+        'currency' => $user['currency'] ?? 'INR',
     ]
 ]);

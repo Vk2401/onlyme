@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Globe, Moon, Sun, User, LogOut, ChevronRight } from 'lucide-react';
+import { Globe, Moon, Sun, User, LogOut, ChevronRight, Coins } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import PageWrapper from '@/components/layout/PageWrapper';
 import AuthGuard from '@/components/auth/AuthGuard';
@@ -8,12 +8,15 @@ import Card from '@/components/ui/Card';
 import useAuth from '@/hooks/useAuth';
 import useTheme from '@/hooks/useTheme';
 import useLanguage from '@/hooks/useLanguage';
+import useCurrency from '@/hooks/useCurrency';
+import { CURRENCIES } from '@/context/CurrencyContext';
 import { stagger, staggerItem } from '@/styles/animations';
 
 export default function SettingsPage() {
   const { user, signout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const { t, lang, switchLanguage } = useLanguage();
+  const { currency, setCurrency } = useCurrency();
 
   return (
     <AuthGuard>
@@ -57,6 +60,30 @@ export default function SettingsPage() {
                   <span className="text-2xl block mb-1">🇮🇳</span>
                   <span className={`text-sm font-medium ${lang === 'ta' ? 'text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300'}`}>{t('thanglish')}</span>
                 </button>
+              </div>
+            </Card>
+          </motion.div>
+
+          {/* Currency Setting */}
+          <motion.div variants={stagger} initial="initial" animate="animate" className="space-y-2">
+            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 px-1">{t('currency')}</h3>
+            <Card animate={false}>
+              <div className="flex items-center gap-3 mb-3">
+                <Coins size={20} className="text-green-500" />
+                <span className="font-medium text-gray-900 dark:text-gray-100">{t('currency')}</span>
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{t('currency_description')}</p>
+              <div className="grid grid-cols-3 gap-2">
+                {CURRENCIES.map(c => (
+                  <button
+                    key={c.code}
+                    onClick={() => setCurrency(c.code)}
+                    className={`p-2 rounded-xl border-2 text-center transition-all ${currency === c.code ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'}`}
+                  >
+                    <span className="text-lg block">{c.symbol}</span>
+                    <span className={`text-[10px] font-medium ${currency === c.code ? 'text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300'}`}>{c.code}</span>
+                  </button>
+                ))}
               </div>
             </Card>
           </motion.div>

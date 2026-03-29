@@ -1,8 +1,8 @@
 -- Only Me - Personal Life Management App
 -- Database Setup Script
 
-CREATE DATABASE IF NOT EXISTS onlyme_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE onlyme_db;
+CREATE DATABASE IF NOT EXISTS u616378226_onlyme CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE u616378226_onlyme;
 
 -- ========== USERS ==========
 CREATE TABLE IF NOT EXISTS users (
@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     language ENUM('en', 'ta') DEFAULT 'en',
+    currency VARCHAR(3) DEFAULT 'INR',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_email (email)

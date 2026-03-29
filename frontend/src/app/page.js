@@ -9,6 +9,7 @@ import Card from '@/components/ui/Card';
 import useAuth from '@/hooks/useAuth';
 import useLanguage from '@/hooks/useLanguage';
 import useApi from '@/hooks/useApi';
+import useCurrency from '@/hooks/useCurrency';
 import { stagger, staggerItem } from '@/styles/animations';
 
 function getGreetingKey() {
@@ -21,6 +22,7 @@ function getGreetingKey() {
 export default function HomePage() {
   const { user } = useAuth();
   const { t } = useLanguage();
+  const { formatCurrency } = useCurrency();
   const { data: tasks } = useApi('/tasks/index.php?today=1');
   const { data: debts } = useApi('/debts/index.php');
   const { data: events } = useApi('/events/index.php?upcoming=1');
@@ -116,13 +118,13 @@ export default function HomePage() {
               <Card className="text-center">
                 <p className="text-xs text-gray-500 dark:text-gray-400">{t('total_owed')}</p>
                 <p className="text-lg font-bold text-green-500 mt-1">
-                  ${debts?.data?.filter(d => d.type === 'Owed')?.reduce((s, d) => s + Number(d.remaining || 0), 0)?.toFixed(2) || '0.00'}
+                  {formatCurrency(debts?.data?.filter(d => d.type === 'Owed')?.reduce((s, d) => s + Number(d.remaining || 0), 0) || 0)}
                 </p>
               </Card>
               <Card className="text-center">
                 <p className="text-xs text-gray-500 dark:text-gray-400">{t('total_owing')}</p>
                 <p className="text-lg font-bold text-red-500 mt-1">
-                  ${debts?.data?.filter(d => d.type === 'Owe')?.reduce((s, d) => s + Number(d.remaining || 0), 0)?.toFixed(2) || '0.00'}
+                  {formatCurrency(debts?.data?.filter(d => d.type === 'Owe')?.reduce((s, d) => s + Number(d.remaining || 0), 0) || 0)}
                 </p>
               </Card>
             </div>

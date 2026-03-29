@@ -170,6 +170,8 @@ const translations = {
     dark_mode: 'Dark Mode',
     light_mode: 'Light Mode',
     language_description: 'Choose your preferred language',
+    currency: 'Currency',
+    currency_description: 'Choose your preferred currency',
   },
 
   ta: {
@@ -343,6 +345,8 @@ const translations = {
     dark_mode: 'Dark Mode',
     light_mode: 'Light Mode',
     language_description: 'Unga language ah select pannunga',
+    currency: 'Panam Type',
+    currency_description: 'Unga currency ah select pannunga',
   }
 };
 

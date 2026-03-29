@@ -3,6 +3,7 @@ import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { CurrencyProvider } from '@/context/CurrencyContext';
 import AppShell from '@/components/layout/AppShell';
 import PWARegister from '@/components/PWARegister';
 import { Toaster } from 'react-hot-toast';
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider>
           <LanguageProvider>
+            <CurrencyProvider>
             <AuthProvider>
               <AppShell>{children}</AppShell>
               <PWARegister />
@@ -62,6 +64,7 @@ export default function RootLayout({ children }) {
                 }}
               />
             </AuthProvider>
+            </CurrencyProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

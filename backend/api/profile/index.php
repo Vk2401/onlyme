@@ -7,7 +7,7 @@ $user_id = authenticate();
 $db = Database::getInstance()->getConnection();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $stmt = $db->prepare('SELECT id, name, email, language, created_at FROM users WHERE id = ?');
+    $stmt = $db->prepare('SELECT id, name, email, language, currency, created_at FROM users WHERE id = ?');
     $stmt->execute([$user_id]);
     $user = $stmt->fetch();
     if (!$user) error_response('User not found', 404);
@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
 
     if (isset($body['name'])) { $updates[] = 'name = ?'; $params[] = trim($body['name']); }
     if (isset($body['language'])) { $updates[] = 'language = ?'; $params[] = $body['language']; }
+    if (isset($body['currency'])) { $updates[] = 'currency = ?'; $params[] = $body['currency']; }
 
     if (empty($updates)) error_response('No fields to update');
 

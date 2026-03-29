@@ -49,5 +49,6 @@ json_response([
         'name' => $name,
         'email' => $email,
         'language' => 'en',
+        'currency' => 'INR',
     ]
 ], 201);

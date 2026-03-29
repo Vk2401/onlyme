@@ -17,10 +17,11 @@ import useApi from '@/hooks/useApi';
 import api from '@/lib/api';
 import toast from 'react-hot-toast';
 import { stagger, staggerItem } from '@/styles/animations';
-import { formatCurrency } from '@/lib/utils';
+import useCurrency from '@/hooks/useCurrency';
 
 export default function DebtsPage() {
   const { t } = useLanguage();
+  const { formatCurrency } = useCurrency();
   const { data, mutate } = useApi('/debts/index.php');
   const [showDebtModal, setShowDebtModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
